@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.14.0](https://github.com/tx0tx/github/compare/v2.13.0...v2.14.0) (2026-12-14)
+
+
+### Features
+
+* add a ci-gate action for the single required check ([#72](https://github.com/tx0tx/github/issues/72)) ([07b6fec](https://github.com/tx0tx/github/commit/07b6fec6a89922aec65e7c5909341e43eaa0fdf6))
+
 ## [2.13.0](https://github.com/tx0tx/github/compare/v2.12.0...v2.13.0) (2026-12-04)
 
 
