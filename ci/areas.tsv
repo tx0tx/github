@@ -9,6 +9,10 @@ changes	.github/actions/changes/*
 changes	.github/workflows/test-changes.yaml
 changes	tests/changes/*
 changes	docs/changes.md
+ci-gate	.github/actions/ci-gate/*
+ci-gate	.github/workflows/test-ci-gate.yaml
+ci-gate	tests/ci-gate/*
+ci-gate	docs/ci-gate.md
 api-budget	.github/actions/api-budget/*
 api-budget	.github/workflows/test-api-budget.yaml
 api-budget	tests/api-budget/*
