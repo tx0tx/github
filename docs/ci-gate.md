@@ -10,7 +10,7 @@ File: [`.github/actions/ci-gate`](../.github/actions/ci-gate/action.yml)
 jobs:
   ci-gate:
     if: always()
-    needs: [lint, test, build]          # every job, including the change-detection job
+    needs: [changes, lint, test, build]          # every job, including the change-detection job
     runs-on: ubuntu-latest
     steps:
       - uses: tx0tx/github/.github/actions/ci-gate@v2

@@ -36,7 +36,8 @@ jobs:
 | `targets` | input | linux/amd64, linux/arm64, darwin/amd64, darwin/arm64, windows/amd64 | JSON array of `os/arch`. |
 | `ldflags` | input | `-s -w` | Linker flags. |
 | `tag`, `upload` | input | empty, `false` | Attach archives and bundles to a release. |
-| `fail-on-severity`, `backends`, `attest-mode` | input | `CRITICAL`, `github,cosign`, `production` | See [attest](attest.md). |
+| `dry-run` | input | `false` | Build, scan, sign and verify without attaching anything to a release or publishing: `upload` and `publish` are ignored, and signing is the throwaway kind of `attest-mode: test`, so it works on same-repository pull requests. |
+| `fail-on-severity`, `backends`, `signing-path`, `attest-mode` | input | `CRITICAL`, `github,cosign`, `auto`, `production` | See [attest](attest.md); a private repository signs keyless to public Sigstore. |
 | `archives` | output | | Names of the signed archives. |
 
 Each call's archives travel between its jobs as artifacts named for the target and `binary-name`, so a caller can run go-release more than once in one workflow as long as the binary names differ.

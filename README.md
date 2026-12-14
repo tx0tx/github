@@ -21,6 +21,7 @@ jobs:
 |---|---|---|
 | actionlint | Reusable workflow | [docs/actionlint.md](docs/actionlint.md) |
 | api-budget | Composite action | [docs/api-budget.md](docs/api-budget.md) |
+| changes | Composite action | [docs/changes.md](docs/changes.md) |
 | ci-gate | Composite action | [docs/ci-gate.md](docs/ci-gate.md) |
 | codeql | Reusable workflow | [docs/codeql.md](docs/codeql.md) |
 | conventional-commits | Reusable workflow | [docs/conventional-commits.md](docs/conventional-commits.md) |
@@ -63,6 +64,7 @@ jobs:
 | Toolchain contract (shared stage and input names) | [docs/toolchain-contract.md](docs/toolchain-contract.md) |
 | Runners and the `runs-on` input | [docs/runners.md](docs/runners.md) |
 | Repository CI and the `ci-gate` check | [docs/repo-ci.md](docs/repo-ci.md) |
+| Caller canary: real callers' inputs checked against the workflows | [docs/caller-canary.md](docs/caller-canary.md) |
 | Testing every workflow and action | [docs/testing.md](docs/testing.md) |
 | Dependency updates | [docs/dependency-updates.md](docs/dependency-updates.md) |
 | Verifying attestations | [docs/verifying.md](docs/verifying.md) |

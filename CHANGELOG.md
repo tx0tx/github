@@ -1,5 +1,55 @@
 # Changelog
 
+## [2.13.0](https://github.com/tx0tx/github/compare/v2.12.0...v2.13.0) (2026-12-04)
+
+
+### Features
+
+* check every real caller's inputs against the reusable workflows in CI ([85f764d](https://github.com/tx0tx/github/commit/85f764deb52f909ceb088c20b907b8b57074a052))
+
+## [2.12.0](https://github.com/tx0tx/github/compare/v2.11.2...v2.12.0) (2026-12-04)
+
+
+### Features
+
+* **attest:** sign private repositories keyless through public Sigstore ([459ea92](https://github.com/tx0tx/github/commit/459ea929d257a26924381fc8ece0020bc82d4817))
+
+
+### Bug Fixes
+
+* **attest:** keep evidence content out of the public Rekor log on the keyless path ([5cb3830](https://github.com/tx0tx/github/commit/5cb3830b52283cf0f582eef63fb3c7fa518c6daa))
+
+## [2.11.2](https://github.com/tx0tx/github/compare/v2.11.1...v2.11.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **evidence:** do not feed a failed branch-rules response to jq ([#87](https://github.com/tx0tx/github/issues/87)) ([9970f52](https://github.com/tx0tx/github/commit/9970f52d698fdf31a994f11618755b7fe0a3e7ad))
+
+## [2.11.1](https://github.com/tx0tx/github/compare/v2.11.0...v2.11.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **vuln-scan:** leave the .jp self-checkout out of scans and SBOMs ([#85](https://github.com/tx0tx/github/issues/85)) ([2315969](https://github.com/tx0tx/github/commit/23159698f4f7af94a6d258d8b2fa3e36bb6fb4cb))
+
+## [2.11.0](https://github.com/tx0tx/github/compare/v2.10.0...v2.11.0) (2026-12-03)
+
+
+### Features
+
+* add a Go Renovate preset ([5689392](https://github.com/tx0tx/github/commit/56893925998601cfd296fc8bf6112f4e91dca511))
+* add dry-run to go-release and node-release ([ab984dc](https://github.com/tx0tx/github/commit/ab984dc363f6476dcd62bf073801c48e6146690a))
+* keep Go toolchains on the latest patch and take a new minor only from go1.N.2 ([16d9df4](https://github.com/tx0tx/github/commit/16d9df4f197e7fe1c9d457ede18b3ea61f64cbad))
+* let node-release pack with a command, release several tarballs and publish to GitHub Packages ([e4bc785](https://github.com/tx0tx/github/commit/e4bc78564337a06a0e06e2259aa23a59078a3036))
+
+
+### Bug Fixes
+
+* key the go-ci fuzz corpus cache on its content, not the run id ([5eca690](https://github.com/tx0tx/github/commit/5eca690a920194688b48c5d5fe5af942576c14f4))
+* retry minting the release-please App token once before failing ([c40f524](https://github.com/tx0tx/github/commit/c40f5243b6200342212f549776ca9e4367915b70))
+* **vuln-scan:** list the blocking findings and keep the report when the gate fails ([4b32d09](https://github.com/tx0tx/github/commit/4b32d09df8523e328a83a7b8d27af0073f2fb44d))
+
 ## [2.10.0](https://github.com/tx0tx/github/compare/v2.9.0...v2.10.0) (2026-12-02)
 
 

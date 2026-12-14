@@ -17,14 +17,14 @@ jobs:
     runs-on: ubicloud-standard-2
     timeout-minutes: 5
     outputs:
-      areas: ${{ steps.areas.outputs.areas }}
+      areas: ${{ steps.detect.outputs.areas }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - id: areas
-        run: scripts/ci-changes.sh >> "$GITHUB_OUTPUT"
+      - id: detect
+        uses: ./.github/actions/changes
 
   lint:
     name: Lint
@@ -51,6 +51,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Install actionlint
+        run: |
+          make lint-install
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       - run: make check
 
   test:
@@ -61,6 +65,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Install actionlint
+        run: |
+          make lint-install
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       - run: make test
 
   conventional-commits:
@@ -112,6 +120,12 @@ jobs:
       security-events: write
       actions: read
     uses: ./.github/workflows/test-codeql.yaml
+
+  test-changes:
+    name: Test changes
+    needs: changes
+    if: fromJSON(needs.changes.outputs.areas).changes
+    uses: ./.github/workflows/test-changes.yaml
 
   test-ci-gate:
     name: Test ci-gate
@@ -204,6 +218,7 @@ jobs:
       - renovate-config
       - test-conventional-commits
       - test-dependency-review
+      - test-changes
       - test-ci-gate
       - test-actionlint
       - test-api-budget
@@ -215,7 +230,7 @@ jobs:
       - test-helm-lint
       - test-lint
     runs-on: ubicloud-standard-2
-    timeout-minutes: 60
+    timeout-minutes: 25
     permissions:
       contents: read
       actions: read

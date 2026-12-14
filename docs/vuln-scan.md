@@ -15,7 +15,7 @@ File: [`.github/actions/vuln-scan`](../.github/actions/vuln-scan/action.yml)
     fail-on-severity: HIGH   # default CRITICAL; none reports without failing
 ```
 
-Every finding is always written to the reports first; the gate runs last, so a failing scan still leaves the evidence.
+Every finding is always written to the reports first; the gate runs last, so a failing scan still leaves the evidence. When the gate fails, the action prints every finding at or above the threshold (target, severity, id, package, installed, fixed, title) to the log and the step summary, and uploads `trivy.json` as a workflow artifact (`vuln-scan-<job>-<target hash>`, kept 7 days).
 
 ## Inputs and outputs
 
@@ -40,6 +40,10 @@ The database cache is a convenience for CI. Do not enable it (`cache-db: 'false'
 ## Permissions
 
 `contents: read`. Image scans of private images read `TRIVY_USERNAME` and `TRIVY_PASSWORD` from the step environment. The Trivy image signature is verified with cosign (installed by `sigstore/cosign-installer`) against the identity in `tools/images.lock` before the container starts. Uploading SARIF to code scanning needs `security-events: write` in the caller.
+
+## The self-checkout is left out
+
+The shared workflows check this repository out at `.jp` in the caller's workspace. Its fixtures are deliberately vulnerable and are not what the caller ships, so the scan of a directory never reads the `.jp` at the root of the target. A `.jp` deeper in the caller's own tree is still included.
 
 ## How it is tested
 
